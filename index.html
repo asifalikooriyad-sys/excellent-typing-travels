@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elite Typing Centre Display</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@300;400;600;800&family=Outfit:wght@200;400;700&display=swap" rel="stylesheet">
+    <style>
+      /* Define the custom property type to allow interpolation/transition */
+      @property --primary {
+        syntax: '<color>';
+        initial-value: #06b6d4;
+        inherits: true;
+      }
+
+      :root {
+        --primary: #06b6d4; /* Default to Cyan */
+        /* Smoothly transition the variable itself when JS changes it */
+        transition: --primary 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      body {
+        font-family: 'Outfit', sans-serif;
+      }
+      .font-arabic {
+        font-family: 'Cairo', sans-serif;
+      }
+      /* Hide scrollbar for presentation mode */
+      ::-webkit-scrollbar {
+        display: none;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .glass-card {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+      /* Animation Utilities */
+      .text-primary-glow {
+        text-shadow: 0 0 20px var(--primary);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-[#050510] text-white overflow-hidden selection:bg-[var(--primary)] selection:text-black">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
